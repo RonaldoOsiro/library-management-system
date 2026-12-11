@@ -1,11 +1,13 @@
 databases:
   - name: library-management-db
     databaseName: library_management
+    plan: free
 
 services:
   - type: web
     name: library-management-api
     runtime: node
+    plan: free
     rootDir: api
     buildCommand: npm ci && npm run prisma:generate && npm run build
     preDeployCommand: npm run prisma:deploy
