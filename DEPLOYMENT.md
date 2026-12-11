@@ -10,7 +10,7 @@ The repository includes `render.yaml` for the API and PostgreSQL database and `n
 2. In Render, create a new Blueprint and select the repository.
 3. Render creates the `library-management-db` PostgreSQL database and `library-management-api` web service.
 4. In the API service, set `CORS_ORIGINS` to the public Netlify URL after the client is deployed.
-5. Redeploy the API. The Blueprint runs Prisma migrations before each deploy and exposes `/health` for health checks.
+5. Redeploy the API. The API applies Prisma migrations at startup and exposes `/health` for health checks. On Render's free plan, the API may sleep when idle and the free PostgreSQL database expires after 30 days.
 
 ### Client
 
