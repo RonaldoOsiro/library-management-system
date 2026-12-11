@@ -1,5 +1,27 @@
 # Deployment
 
+## Render + Netlify setup
+
+The repository includes `render.yaml` for the API and PostgreSQL database and `netlify.toml` for the React client.
+
+### API and database
+
+1. Push this repository to GitHub.
+2. In Render, create a new Blueprint and select the repository.
+3. Render creates the `library-management-db` PostgreSQL database and `library-management-api` web service.
+4. In the API service, set `CORS_ORIGINS` to the public Netlify URL after the client is deployed.
+5. Redeploy the API. The Blueprint runs Prisma migrations before each deploy and exposes `/health` for health checks.
+
+### Client
+
+1. In Netlify, create a new site from this repository.
+2. Netlify reads `netlify.toml` automatically.
+3. Set `VITE_API_URL` to the public Render API origin, for example `https://library-management-api.onrender.com`.
+4. Deploy the site.
+5. Add the resulting Netlify URL to the Render API service's `CORS_ORIGINS` environment variable and redeploy it.
+
+For demo data, set `SEED_USER_PASSWORD` only on the API service, then run `npm run prisma:seed` in a disposable database. Never commit this password or any `.env` file.
+
 ## API
 
 1. Provision PostgreSQL and set `DATABASE_URL` and a long random `JWT_SECRET` in the deployment environment. Set `PORT` if the host requires a specific port.
