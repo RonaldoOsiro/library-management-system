@@ -26,9 +26,9 @@ export default function HomePage() {
     <main className="catalog-page">
       <section className="catalog-intro">
         <div className="intro-copy">
-          <p className="eyebrow"><span className="eyebrow-line" /> The reading room</p>
+          <p className="eyebrow"><span className="eyebrow-line" /> The reading room · SDG 4</p>
           <h1>Find your next<br /><em>good read.</em></h1>
-          <p className="intro-description">A small collection for wide-open afternoons, thoughtful minds, and one-more-chapter nights.</p>
+          <p className="intro-description">Open access to stories, learning, and welcoming study spaces—supporting Quality Education for everyone.</p>
         </div>
         <div className="intro-aside" aria-hidden="true">
           <span className="aside-number">01 <i>/ 04</i></span>

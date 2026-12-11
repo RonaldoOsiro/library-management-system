@@ -12,6 +12,7 @@ export default function SpaceBookingPage() {
   const [status, setStatus] = useState('');
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
+  const today = new Date().toLocaleDateString('en-CA');
 
   useEffect(() => {
     const controller = new AbortController();
@@ -98,7 +99,7 @@ export default function SpaceBookingPage() {
 
             <label className="field-group">
               <span>Date</span>
-              <input type="date" name="date" value={form.date} onChange={handleChange} required />
+              <input type="date" name="date" value={form.date} onChange={handleChange} min={today} required />
             </label>
 
             <div className="time-grid">

@@ -84,8 +84,8 @@ export default function RegisterPage() {
               name="password"
               value={form.password}
               onChange={handleChange}
-              placeholder="Create a password"
-              minLength={8}
+              placeholder="At least 12 characters"
+              minLength={12}
               required
             />
           </label>
