@@ -4,11 +4,11 @@ Fieldnotes Library is a full-stack library management application aligned with *
 
 ## Live deployment
 
-- Frontend: **Add the public Vercel or Netlify URL**
-- Backend: **Add the public Render or Railway URL**
-- API health: `https://YOUR-BACKEND-URL/health`
+- Frontend: **Not deployed yet**
+- Backend: **Not deployed yet**
+- API health: Add the public Render URL followed by `/health` after deployment.
 
-The live frontend and backend must use the same repository revision documented in the submission.
+The deployment configuration targets Netlify for the frontend and Render for the API. See [DEPLOYMENT.md](DEPLOYMENT.md) for setup steps. Update these links after both services are deployed and verified.
 
 ## Features
 
@@ -30,8 +30,8 @@ The live frontend and backend must use the same repository revision documented i
 - **Backend:** NestJS, TypeScript, Prisma, PostgreSQL
 - **Auth:** JWT, Passport, bcrypt
 - **Validation:** class-validator and class-transformer
-- **Testing:** Jest, Supertest/Node test, mocked Prisma services
-- **Deployment:** Vercel/Netlify for the frontend; Render/Railway for the API
+- **Testing:** Jest unit tests, Node test runner, Supertest HTTP tests, mocked Prisma services
+- **Deployment:** Netlify (frontend), Render (API and PostgreSQL)
 
 ## Local setup
 
@@ -81,7 +81,7 @@ cd ../client
 npm run build
 ```
 
-Coverage includes password validation, fine calculations, booking overlap rules, and catalog HTTP behavior.
+Coverage includes password validation and fine calculations, booking overlap and back-to-back boundaries, plus catalog HTTP pagination and query validation.
 
 ## Deployment
 
@@ -113,19 +113,14 @@ Postman examples are available in [docs/postman_collection.json](docs/postman_co
 
 ## Screenshots
 
-Add final screenshots to the submission Google Doc or this README:
-
-- Catalog on desktop and mobile
-- Book detail and reading list
-- Shared-space booking
-- Librarian dashboard
+Screenshots have not been captured yet. Add screenshots of the deployed catalog, book detail/reading list, space booking, and librarian dashboard here after deployment.
 
 ## Individual contribution log
 
-For a team submission, add one row per member:
+This project was developed individually. The public Git history records the implementation work:
 
-| Member | Areas owned | Key commits / PRs | Reflection |
+| Contributor | Areas owned | Representative commits | Reflection |
 |---|---|---|---|
-| Name | Backend, frontend, testing, deployment, or docs | Link commits and pull requests | 2-4 sentences |
+| Ronaldo Eng. | API, client, database, tests, and deployment setup | [`424e85b`](https://github.com/RonaldoOsiro/library-management-system/commit/424e85b), [`7501d4c`](https://github.com/RonaldoOsiro/library-management-system/commit/7501d4c), [`ea6154e`](https://github.com/RonaldoOsiro/library-management-system/commit/ea6154e), [`2e81d69`](https://github.com/RonaldoOsiro/library-management-system/commit/2e81d69) | Built and documented the application individually. The repository currently has no multi-person review or pull-request evidence; do not present it as team collaboration. |
 
-This repository's Git history should show meaningful, reviewable feature commits.
+The repository is public at [RonaldoOsiro/library-management-system](https://github.com/RonaldoOsiro/library-management-system). The commit history is available there; no pull-request review is claimed for this individual project.

@@ -6,6 +6,7 @@ import { Test } from '@nestjs/testing';
 import request from 'supertest';
 import { BooksController } from '../src/books/books.controller';
 import { BooksService } from '../src/books/books.service';
+import { FindBooksQueryDto } from '../src/books/dto/find-books-query.dto';
 
 let app: INestApplication;
 const booksService = {
@@ -17,6 +18,12 @@ const booksService = {
 
 before(async () => {
   Reflect.defineMetadata('design:paramtypes', [BooksService], BooksController);
+  Reflect.defineMetadata(
+    'design:paramtypes',
+    [FindBooksQueryDto],
+    BooksController.prototype,
+    'findAll',
+  );
   const moduleRef = await Test.createTestingModule({
     controllers: [BooksController],
     providers: [{ provide: BooksService, useValue: booksService }],
@@ -40,4 +47,13 @@ test('books endpoint serves a paginated catalog response over HTTP', async () =>
   assert.equal(response.body.data.length, 1);
   assert.equal(response.body.data[0].title, 'The Hobbit');
   assert.equal(response.body.meta.total, 1);
+});
+
+test('books endpoint rejects an out-of-range page size over HTTP', async () => {
+  const response = await request(app.getHttpServer())
+    .get('/books')
+    .query({ page: '1', limit: '101' })
+    .expect(400);
+
+  assert.equal(response.body.statusCode, 400);
 });
